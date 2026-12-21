@@ -1,0 +1,63 @@
+Table 1   bits method median_Ex max_Ex median_Ev
+53 DP14 4.2e-10 4.21e-06 5.9e-10
+53 DPproj14 1.47e-11 5.56e-09 1.61e-11
+53 K 1.92e-14 4.92e-13 2.61e-14
+53 T 1.77e-14 7.03e-13 2.89e-14
+143 K 1.92e-41 6.85e-40 2.06e-41
+143 T 1.48e-41 6.14e-40 1.72e-41
+T smaller on both vs DP14 112/112   DP14 median_Ex at n=100 6.33e-07
+T smaller on both vs DPproj14 112/112   DPproj14 median_Ex at n=100 1.83e-09
+T smaller Ex at full returns vs K 33/56
+Half-turn median_Ex K T 2.47e-14 1.91e-14
+Interior T smaller Ex 27/64   median_Ex K T 2.76e-14 1.21e-14
+Spacing at 10^18 periods 2048
+Table 2   bits method median_Ex max_Ex median_Ev
+53 K 3.84e-16 4.29e-14 5.2e-16
+53 T 2.64e-16 3.2e-14 3.41e-16
+53 H 1.37e-16 3.2e-14 1.75e-16
+143 K 3.14e-43 4e-41 4.35e-43
+143 T 2.02e-43 3.53e-41 2.82e-43
+143 H 1.23e-43 3.53e-41 1.44e-43
+53 bits T smaller vs K (Ex, both) 1049/1600 871/1600
+143 bits T smaller vs K (Ex, both) 1044/1600 904/1600
+Table 3   method median_Ex max_Ex
+P 1.72e-14 0.169
+Q 7.65e-15 1.07e-08
+A 8.5e-16 4.77e-14
+T 2.64e-16 3.2e-14
+H 1.37e-16 3.2e-14
+G max_Ex 0.214
+Fresh median_Ex K T H 4.02e-16 2.61e-16 1.33e-16
+Fresh shapes with smaller K median_Ex than T E06 E11
+53 bits long arcs 673/800 paired median_Ex K T, all T 6.75e-13 5.1e-13 9.51e-13
+143 bits long arcs 800/800 paired median_Ex K T, all T 1.17e-39 7.73e-40 7.73e-40
+Table 4   bits pair setup_K setup_candidate point_K point_candidate (us)
+53 T 20.73 4.24 2.486 0.775
+53 H 21.33 11.30 2.560 0.601
+143 T 13359 3091 854.8 589.4
+143 H 12898 6819 843.5 348.4
+53 bits regular T faster 200/200
+53 bits reverse T faster 200/200
+143 bits regular T faster 200/200
+143 bits reverse T faster 200/200
+Setup + 8 queries K(T pair) T H (us) 39.10 10.49 16.14
+open point_K point_T ratio 2.486 0.775 3.21
+near point_K point_T ratio 2.514 0.439 5.72
+interior point_K point_T ratio 2.475 0.854 2.90
+Figure 5   bits power ok_K ok_T ok_W common median_Ex_K median_Ex_T median_Ex_W
+53 2 24 24 24 24 4.74e-16 4.53e-16 4.53e-16
+53 4 24 24 24 24 1.45e-15 1.12e-15 1.12e-15
+53 6 24 24 24 24 1.32e-15 2.13e-15 1.6e-15
+53 8 24 24 24 24 2e-15 1.05e-13 5.68e-15
+53 10 24 24 23 23 1.93e-15 1.07e-10 1.32e-14
+53 12 24 22 21 21 6.35e-15 1.7e-08 8e-14
+53 14 24 20 19 18 4.03e-15 2.33e-07 1.97e-13
+143 2 24 24 24 24 5.33e-43 5.58e-43 5.58e-43
+143 4 24 24 24 24 1.18e-42 1.12e-38 6.24e-43
+143 6 24 24 24 24 1.26e-42 9.83e-28 1.28e-42
+143 8 24 24 24 24 1.7e-42 2.32e-21 5.88e-42
+143 10 24 24 24 24 2.18e-42 5.25e-17 1.07e-41
+143 12 24 20 23 20 3.24e-42 6.18e-14 3.32e-41
+143 14 24 20 20 18 4.1e-42 2.09e-11 1.92e-40
+refcheck max absolute component difference 8.25e-77
+cartcheck max absolute component difference 1.38e-70

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and include the Git commit used for the calculation."
+title: "Theta Geodesics"
+type: software
+authors:
+  - family-names: "Ионкин"
+    given-names: "Вячеслав Константинович"
+abstract: "Cartesian positions and unit tangents along regular geodesics on a triaxial ellipsoid, evaluated by genus-two Riemann theta functions."
+keywords:
+  - geodesics
+  - triaxial ellipsoid
+  - Riemann theta functions

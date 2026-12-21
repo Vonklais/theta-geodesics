@@ -1,0 +1,12 @@
+/build*/
+/install/
+/prefix/
+/out/
+CMakeUserPresets.json
+.vs/
+.idea/
+.vscode/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

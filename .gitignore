@@ -2,6 +2,10 @@
 /install/
 /prefix/
 /out/
+/paper/article/figures/
+/paper/article/program/driver
+*.exe
+*.obj
 CMakeUserPresets.json
 .vs/
 .idea/

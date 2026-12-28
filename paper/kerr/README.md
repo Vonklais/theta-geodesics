@@ -103,10 +103,7 @@ include preparation for sample 67 and for all 128 samples respectively.
 The traversal order is $(37j+67)\bmod128$. For one point both FEW builds
 were faster than `compact`.
 
-[sources.sha256](sources.sha256) identifies the original inputs and
-programs in the article's `Jacobi_Data_RU.zip`, plus `refextra/new_tracks.py`
-from the eccentric reference calculation. The CSVs here keep the columns
-used in the appendix. The eccentric rows marked `bhpt` were relabelled
+The CSVs here keep the columns used in the appendix. The eccentric rows marked `bhpt` were relabelled
 `afd` for consistency. For attribution see
 [FEW's citation guidance](https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms/blob/0a3a2752c7f49a03e03c2764b5018e5dad92de9f/CITATION.cff)
 and [pybhpt](https://github.com/znasipak/pybhpt).

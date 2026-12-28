@@ -97,8 +97,8 @@ The output consists of a PDF for Fig. 1 and TeX fragments for Figs. 2–5.
 
 ## Data provenance
 
-The error records are the relevant rows and columns of the Jacobi
-tables in `Jacobi_Data_RU.zip` supplied with `article_jpa_ru.pdf`.
+The error records are the relevant rows and columns of the tables that
+accompanied the manuscript.
 The original runs add the complete input and reference files, the six
 individual timing rounds and the pointwise errors behind Fig. 5.
 The latter reproduce the archived paired medians before rounding.

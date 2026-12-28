@@ -1,0 +1,60 @@
+check_formulas.py
+c = 3.0344828, s = 7.3: coordinates 2.3e-40, dual series 9.2e-41, reduced length 3.2e-40
+c = 5.2748538, s = 7.3: coordinates 2.2e-40, dual series 6.9e-41, reduced length 1.0e-39
+c = 2.8678147, s = 7.3: coordinates 3.9e-40, dual series 1.0e-40, reduced length 1.8e-39
+c = 2.6237576, s = 7.3: coordinates 9.5e-40, dual series 1.8e-40, reduced length 7.6e-39
+c = 3.5710287, s = 7.3: coordinates 2.8e-40, dual series 1.1e-40, reduced length 4.2e-40
+
+check_umbilic.py
+D = (1, 4, 9) tau -0.3 s = 4.664746079 error of coordinates and arc length 2.1e-40
+D = (1, 4, 9) tau -0.8 s = 12.4356799 error of coordinates and arc length 7.6e-40
+D = (1, 4, 9) tau 0.45 s = -7.05102384 error of coordinates and arc length 2.8e-40
+D = (2, 3, 7) tau -0.3 s = 2.914477936 error of coordinates and arc length 1.0e-40
+D = (2, 3, 7) tau -0.8 s = 8.780403877 error of coordinates and arc length 1.1e-39
+D = (2, 3, 7) tau 0.45 s = -5.737890421 error of coordinates and arc length 1.6e-40
+Delta = 1.5192216318883268631  minus Hart -2.3e-41  minus Roberts -9.2e-41
+Delta = 0.96508224447116827928  minus Hart -1.1e-41  minus Roberts -1.1e-41
+Delta = 2.1429987798507106071  minus Hart -4.6e-41  minus Roberts -9.2e-41
+Delta = 1.0782578237498216177  minus Hart 2.3e-41  minus Roberts 4.6e-41
+identities: variation of c_1, c_00, c_01 ['1.2e-39', '8.2e-41', '3.9e-40']  L-f(u1)-f(u2) 5.3e-39  C-2f(h) 2.3e-41
+
+check_monotone.py 1
+D = ['1.0', '4.0', '9.0']  equality of the integrals of dmu: 2.0e-31  derivative: 7.2e-22  positive: True
+D = ['1.0', '1.02', '1.05']  equality of the integrals of dmu: 2.0e-31  derivative: 1.5e-18  positive: True
+D = ['1.0', '3.9', '4.0']  equality of the integrals of dmu: 7.9e-31  derivative: 1.7e-19  positive: True
+D = ['1.0', '1.1', '25.0']  equality of the integrals of dmu: 2.0e-31  derivative: 2.0e-20  positive: True
+pairs 640  sign changes of S' (number: pairs) {1: 640}  monotone 640
+
+check_split.py
+D = ['1.0', '4.0', '9.0']  equality of the integrals of dmu 2.3e-41  Phi 2.6e-40  Phi' 3.2e-21  limit -0.78452267726687263  |Phi-limit|/(Phi'|c-D2|) for |c-D2| of order 1e-12: 1.0
+D = ['1.0', '1.02', '1.05']  equality of the integrals of dmu 2.3e-41  Phi 1.2e-38  Phi' 3.7e-18  limit -1.5534766250628492  |Phi-limit|/(Phi'|c-D2|) for |c-D2| of order 1e-12: 1.0
+D = ['1.0', '3.9', '4.0']  equality of the integrals of dmu 2.3e-41  Phi 1.0e-39  Phi' 4.0e-19  limit -0.90244434177412396  |Phi-limit|/(Phi'|c-D2|) for |c-D2| of order 1e-12: 1.0
+D = ['1.0', '1.1', '25.0']  equality of the integrals of dmu 1.4e-40  Phi 1.5e-39  Phi' 2.9e-20  limit -0.80718062141717279  |Phi-limit|/(Phi'|c-D2|) for |c-D2| of order 1e-12: 1.0
+D = ['0.5', '1.0', '2.0']  equality of the integrals of dmu 2.3e-41  Phi 3.3e-40  Phi' 3.8e-21  limit -1.5248868380818961  |Phi-limit|/(Phi'|c-D2|) for |c-D2| of order 1e-12: 1.0
+
+shortest.cpp, seeds 1..8, 126 pairs of each kind
+random seed 1 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.993
+middle seed 1 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.984
+random seed 2 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.984
+middle seed 2 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.975
+random seed 3 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.969
+middle seed 3 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.979
+random seed 4 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.968
+middle seed 4 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.987
+random seed 5 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.995
+middle seed 5 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.986
+random seed 6 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.971
+middle seed 6 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.986
+random seed 7 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.982
+middle seed 7 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.988
+random seed 8 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.990
+middle seed 8 pairs 126 no answer 0 shorter geodesics found 0 smallest distance / delta 0.985
+
+check_degenerate.py
+pairs 2024, compared 225: length error median 0.0e+00 max 5.9e-16, failed 0
+return to y: median 3.4e-16, 95% 9.8e-15, max 4.0e-14
+
+run_middle.py
+pairs 16384, without an answer 0 and 0, miss above 1e-10: 0 and 0, largest miss 4.50e-15 and 4.50e-15 of the largest semi-axis
+largest difference of the two lengths 0.0e+00; evaluations of S': mean 6.14, max 12
+against the reference, 964 pairs: length error median 7.16e-17 max 4.46e-16; reduced length error median 1.12e-16 max 1.47e-15

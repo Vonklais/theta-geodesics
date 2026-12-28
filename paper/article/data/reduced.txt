@@ -1,0 +1,14 @@
+axes 1 2 3 pairs 2000 no answer 0 | reduced length: median difference 2.7e-15, largest 1.0e-11 | end point: largest 5.0e-12 | evaluations up to 21
+axes 1 1.5 2 pairs 2000 no answer 0 | reduced length: median difference 2.2e-15, largest 4.4e-13 | end point: largest 2.8e-13 | evaluations up to 21
+axes 1 1.4 4 pairs 2000 no answer 0 | reduced length: median difference 4.7e-15, largest 4.8e-11 | end point: largest 2.2e-11 | evaluations up to 22
+axes 1 1.001 2 pairs 2000 no answer 0 | reduced length: median difference 3.1e-15, largest 1.5e-13 | end point: largest 1.3e-13 | evaluations up to 24
+axes 1 1.000001 2 pairs 2000 no answer 0 | reduced length: median difference 2.9e-15, largest 1.4e-13 | end point: largest 1.3e-13 | evaluations up to 24
+axes 1 1.0000000001 2 pairs 2000 no answer 0 | reduced length: median difference 2.9e-15, largest 1.6e-13 | end point: largest 1.4e-13 | evaluations up to 24
+axes 1 1.00000000000001 2 pairs 2000 no answer 0 | reduced length: median difference 3.0e-15, largest 1.8e-13 | end point: largest 1.4e-13 | evaluations up to 24
+axes 1 1.9999 2 pairs 2000 no answer 0 | reduced length: median difference 2.8e-15, largest 3.8e-13 | end point: largest 2.9e-13 | evaluations up to 24
+axes 1 1.99999999 2 pairs 2000 no answer 0 | reduced length: median difference 2.9e-15, largest 3.8e-13 | end point: largest 2.8e-13 | evaluations up to 24
+axes 1 1.0000001 1.0000003 pairs 2000 no answer 0 | reduced length: median difference 2.6e-15, largest 5.6e-14 | end point: largest 3.6e-14 | evaluations up to 23
+axes 1 1 2 pairs 2000 no answer 0 | reduced length: median difference 3.0e-15, largest 2.0e-13 | end point: largest 1.3e-13 | evaluations up to 24
+axes 1 2 2 pairs 2000 no answer 0 | reduced length: median difference 2.9e-15, largest 3.8e-13 | end point: largest 2.9e-13 | evaluations up to 25
+axes 1 1 1.01 pairs 2000 no answer 0 | reduced length: median difference 2.6e-15, largest 5.8e-14 | end point: largest 3.4e-14 | evaluations up to 24
+axes 1 1 1 pairs 2000 no answer 0 | reduced length: median difference 2.8e-15, largest 4.5e-14 | end point: largest 3.5e-14 | evaluations up to 22

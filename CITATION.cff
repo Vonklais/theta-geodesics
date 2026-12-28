@@ -3,9 +3,13 @@ message: "Please cite this software and include the Git commit used for the calc
 title: "Theta Geodesics"
 type: software
 authors:
-  - family-names: "Ионкин"
-    given-names: "Вячеслав Константинович"
-abstract: "Cartesian positions and unit tangents along regular geodesics on a triaxial ellipsoid, evaluated by genus-two Riemann theta functions."
+  - family-names: "Ionkin"
+    given-names: "Vyacheslav"
+  - family-names: "Chertopolokhov"
+    given-names: "Viktor"
+license: MIT
+repository-code: "https://github.com/Vonklais/theta-geodesics"
+abstract: "The direct and inverse geodesic problems on a triaxial ellipsoid. Positions and unit tangents along a geodesic are evaluated by genus-two Riemann theta functions."
 keywords:
   - geodesics
   - triaxial ellipsoid

@@ -1,12 +1,14 @@
 # Reproducing the numerical results
 
-The reference manuscript is *Вычисление геодезических на трёхосном
-эллипсоиде с помощью тета-функций Римана*, the 32-page revision of
-`article_jpa_ru.pdf` containing Eq. (43) and Appendix A.
-[Source fingerprints](source.sha256) identify the exact manuscript,
-its two companion archives, the research headers and the original runs.
-This directory contains the computational materials. The manuscript and
-the third-party solver distributions are separate.
+The article is *Вычисление геодезических на трёхосном эллипсоиде. Прямая
+и обратная задачи*. Its data, checks and figure scripts are in
+[article](article/README.md).
+
+The rest of this directory belongs to an earlier 32-page manuscript,
+*Вычисление геодезических на трёхосном эллипсоиде с помощью тета-функций
+Римана*, on the direct problem and, in Appendix A, on Kerr orbits. The table,
+figure, section and equation numbers below refer to it. The manuscripts and
+the third-party solver distributions are not included.
 
 | Question | Procedure |
 |---|---|
@@ -71,12 +73,9 @@ or math libraries can give different last bits and different failure sets.
 
 ### Relationship to the research code
 
-The former `refine5/solver.hpp` interface is now in
-[geodesic.hpp](../include/theta_geodesics/geodesic.hpp). The public
-`jacobi5::Rule<T>` and `jacobi5::Geodesic<T>` calls for T and H retain their
-argument order. The new two-array constructor prepares its own rule. Input
-checks reject inconsistent states and invalid semiaxes before evaluating
-the series. The experimental mode switches, including the wider lattice
+[geodesic.hpp](../include/theta_geodesics/geodesic.hpp) rejects inconsistent
+states and invalid semiaxes before evaluating the series. The experimental
+mode switches, including the wider lattice
 `Geodesic<T,true>`, are excluded from the library. Results of those controls
 remain in the paper data.
 

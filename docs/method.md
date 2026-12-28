@@ -1,4 +1,9 @@
-# Evaluating a geodesic
+# Evaluating a geodesic with the earlier solver
+
+This page describes `geodesic.hpp`, which handles the direct problem in double
+and 143-bit arithmetic. The article uses a later program,
+[jacobi.hpp](../include/theta_geodesics/jacobi.hpp), described in the [README](../README.md).
+Section numbers below refer to the [earlier manuscript](../paper/README.md).
 
 Include `<theta_geodesics/geodesic.hpp>`. In a separate CMake project, set
 `CMAKE_PREFIX_PATH` to the absolute installation prefix and link the exported target.

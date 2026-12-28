@@ -1,0 +1,4 @@
+lines 200  setup 6.424  point 0.942  point with m 0.986  inverse 5.804 us   (5.78504e+06)
+lines 200  setup 6.490  point 0.938  point with m 1.002  inverse 5.741 us   (5.78504e+06)
+lines 200  setup 6.511  point 0.936  point with m 0.981  inverse 5.735 us   (5.78504e+06)
+lines 200  setup 6.523  point 0.938  point with m 0.991  inverse 5.773 us   (5.78504e+06)

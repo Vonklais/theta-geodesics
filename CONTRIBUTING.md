@@ -11,7 +11,7 @@ ctest --test-dir build -C Release --output-on-failure
 ```
 
 Also run the [installation example](README.md#first-calculation). It locates
-the installed package with `find_package`. Its test checks both printed rows.
+the installed package with `find_package`. Its test checks the printed rows.
 Neither tests nor examples write reference data.
 
 To run the optional 143-bit tests and [paper calculation](paper/README.md)
@@ -32,7 +32,9 @@ link MPFR and GMP in their own program.
 
 ## Numerical changes
 
-The fast tests cover both caustic families, a nearly spherical ellipsoid,
+`tests/jacobi.cpp` checks the article's program on an open arc, umbilic points,
+points on the axes, an ellipsoid of revolution and a sphere. The other fast
+tests cover both caustic families, a nearly spherical ellipsoid,
 a near-separatrix short arc, a closed orbit and its half-turn symmetry.
 They check tangency, speed, reversal and independence of query order.
 Position differences are scaled by the largest semiaxis. The tests allow

@@ -1,0 +1,12 @@
+seed 1
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.4e-15  s/a3 1..10 3.9e-16 1.4e-14  s/a3 10..100 2.6e-15 1.7e-13
+seed 2
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.3e-15  s/a3 1..10 3.9e-16 1.3e-14  s/a3 10..100 2.6e-15 1.9e-13
+seed 3
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.3e-15  s/a3 1..10 3.9e-16 1.3e-14  s/a3 10..100 2.6e-15 1.8e-13
+seed 4
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.4e-15  s/a3 1..10 3.9e-16 1.3e-14  s/a3 10..100 2.6e-15 1.9e-13
+seed 5
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.4e-15  s/a3 1..10 3.9e-16 1.4e-14  s/a3 10..100 2.6e-15 1.7e-13
+seed 6
+arcs 1500000, not solved 0, iterations up to 11; return to the start, median and 99.9%:  s/a3 0.1..1 2.0e-16 1.4e-15  s/a3 1..10 3.9e-16 1.3e-14  s/a3 10..100 2.6e-15 1.8e-13

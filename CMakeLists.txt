@@ -17,6 +17,7 @@ install(EXPORT ThetaGeodesics
     DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/ThetaGeodesics")
 
 option(THETA_TESTS "Build numerical checks" OFF)
+option(THETA_JOG "Build the Journal of Geodesy experiments and verify the recorded data" OFF)
 option(THETA_REPLAY "Build the paper's batch evaluator" OFF)
 option(THETA_MPFR "Also build the 143-bit numerical checks or batch evaluator" OFF)
 
@@ -28,6 +29,31 @@ if(THETA_TESTS)
     add_executable(check_jacobi tests/jacobi.cpp)
     target_link_libraries(check_jacobi PRIVATE theta_geodesics)
     add_test(NAME jacobi COMMAND check_jacobi)
+endif()
+
+if(THETA_JOG)
+    enable_testing()
+    find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    foreach(program IN ITEMS driver grid arcs stress bench)
+        add_executable(jog_${program} paper/article/program/${program}.cpp)
+        target_link_libraries(jog_${program} PRIVATE theta_geodesics)
+        target_include_directories(jog_${program} PRIVATE include/theta_geodesics)
+    endforeach()
+    add_executable(jog_ode paper/jog/ode.cpp)
+    target_link_libraries(jog_ode PRIVATE theta_geodesics)
+    add_executable(jog_middle paper/jog/middle.cpp)
+    target_link_libraries(jog_middle PRIVATE theta_geodesics)
+    add_test(NAME jog_middle_branch COMMAND jog_middle)
+    add_test(NAME jog_taylor
+        COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/paper/jog/check_ode.py"
+                $<TARGET_FILE:jog_ode> --bs)
+    foreach(problem IN ITEMS direct inverse)
+        add_test(NAME jog_${problem}
+            COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/paper/jog/${problem}/check.py"
+                    --driver $<TARGET_FILE:jog_driver>)
+    endforeach()
+    add_test(NAME jog_timing
+        COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/paper/jog/timing/check.py")
 endif()
 
 if(THETA_MPFR AND (THETA_TESTS OR THETA_REPLAY))

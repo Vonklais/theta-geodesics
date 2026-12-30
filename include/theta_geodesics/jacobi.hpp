@@ -213,11 +213,13 @@ public:
     Theta th;
     double U[2], V[2], Ud[2], Vd[2], W[2], Wd[2];       // directions; *d = Y^{-1}*;  W = U-cV
     double p0r[2]; int p0h[2];                          // p0 = p0h/2+p0r
-    double om[2], a, P0, k[5], Pi, kap;
-    double F0, T00, T40, T4W0;
+    double om[2], a, P0, k[5], Pi, kap = 0;
+    double F0, T00, T40 = 0, T4W0 = 0;
 
     // force: 0 choose the series automatically, 1 direct, 2 dual
-    Line(const Ellipsoid& e, const Vec& x, const Vec& v, int force = 0, bool reduced = false) : E(e), x0(x), v0(v) {
+    // Set reduced=true to prepare the additional constants for repeated queries of m.
+    Line(const Ellipsoid& e, const Vec& x, const Vec& v, int force = 0, bool reduced = false)
+        : E(e), x0(x), v0(v), prepared_m(reduced) {
         const double *D = E.D, al = E.al, be = E.be;
         Coord C(E, x);
         if (!(C.d1 + C.d2 > 1e-20 * std::min(al, be))) { // an umbilic point: take the next point of the geodesic
@@ -318,9 +320,16 @@ public:
         }
     }
 
+    // ok tests the phase residual. The formula for m is for regular arcs.
+    // Near c=D2, at umbilics and on spheroid meridians it can lose all
+    // accuracy or return NaN. Use integrate_jacobi in jacobi_ode.hpp there.
     Out position(double s, bool reduced = false) const {
         Out o; o.ok = false; o.m = 0;
         if (s == 0) { o.X = x0; o.V = v0; o.rho = 0; o.it = 0; o.ok = true; return o; }
+        // A one-off request must not use uninitialized reduced-length constants.
+        // Keep the original line immutable and retain the series selected at setup.
+        if (reduced && !prepared_m)
+            return Line(E, x0, v0, th.dual ? 2 : 1, true).position(s, true);
         thread_local Theta::Point P;
         double p[2], T[4], u = 0, lo = 0, hi = 0, rho = 0, FU = 0; int h[2];
         bool hl = false, hh = false;
@@ -371,6 +380,7 @@ public:
     }
 
 private:
+    bool prepared_m;
     struct Half {                                       // half of the interval no. n, lambda=(l+b t^2)/(1+t^2)
         double l, b, li[3], bi[3], sl, sb, scale;       // sl=D2-l, sb=D2-b
         Half(const double* g, int n, bool lower, bool fam1) {

@@ -2,6 +2,11 @@
 
 Geodesics on a triaxial ellipsoid in C++17.
 
+**[Reproduce the Journal of Geodesy manuscript](paper/jog/README.md)** ·
+[Инструкции на русском](paper/jog/RUN_RU.md) ·
+[Direct results](paper/jog/direct/README.md) ·
+[Inverse results](paper/jog/inverse/README.md)
+
 `Line` solves the direct problem. Given the semiaxes, a point on the ellipsoid
 and a unit tangent, it computes the Cartesian position and tangent at any
 requested signed arc length. It prepares a genus-two Riemann theta series once
@@ -68,15 +73,38 @@ unit for position, semiaxes and `s`. `position` returns the point `X` and the
 tangent `V`. In `Inverse`, the length is `s` and the tangents at the two points
 are `vx` and `vy`. If `ok` is `false`, no answer was found.
 
-## Using the results
+## Checking the calculations
 
-- [jacobi.hpp](include/theta_geodesics/jacobi.hpp) is the whole program. Its comments describe the remaining options, including the reduced length.
+The numerical supplement for *Computing geodesics on a triaxial ellipsoid.
+The direct and inverse problems* covers Sections 3–6. With Python 3.10+
+and a C++17 compiler, run the following from the repository root.
+
+```sh
+cmake -S . -B build -DTHETA_TESTS=ON -DTHETA_JOG=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+These commands check the archived tables and figure data, run new direct
+and inverse solves, and compare them with reference solutions. See the
+[experiment guide](paper/jog/README.md) for the full 500,000-pair Cayley
+test, optional high-precision routines and timing protocol.
+
+**Reduced length near an umbilic** can be inaccurate even when the point
+is accurate and `ok` is true. Use
+[`integrate_jacobi`](include/theta_geodesics/jacobi_ode.hpp) for this
+quantity near the separating caustic, at an umbilic or on a meridian of
+an ellipsoid of revolution, including a start at a pole.
+
+## Library and earlier work
+
+- [jacobi.hpp](include/theta_geodesics/jacobi.hpp) contains the direct and inverse solvers. [Section 4](paper/jog/umbilic/README.md) has a separate elliptic solver for starts at an umbilic.
 - [The earlier solver](docs/method.md), `geodesic.hpp`, handles the direct problem only. It can also work in 143-bit arithmetic.
-- [Reproduce the paper](paper/README.md) connects the implementation to the article, the independent references and the archived timings.
+- [Previous studies](paper/README.md) include the earlier comparisons and experiments.
 - [Development](CONTRIBUTING.md) explains how to build, test and report a numerical discrepancy.
 
 For a reproducible citation, give the authors and title in [CITATION.cff](CITATION.cff)
-and the Git commit used in the calculation. The manuscript is in Russian.
+and the Git commit used in the calculation.
 
 The code is available under the [MIT License](LICENSE). External dependencies
 have their own terms, listed in [NOTICE.md](NOTICE.md).

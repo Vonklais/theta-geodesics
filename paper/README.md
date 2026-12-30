@@ -1,10 +1,17 @@
 # Reproducing the numerical results
 
-The article is *Вычисление геодезических на трёхосном эллипсоиде. Прямая
+**[Journal of Geodesy numerical supplement](jog/README.md)** covers
+*Computing geodesics on a triaxial ellipsoid. The direct and inverse problems*.
+Use it for Tables 3–6, Figures 5–6 and the GeographicLib 2.8 comparisons.
+See also the [Russian instructions](jog/RUN_RU.md).
+
+## Earlier versions
+
+The earlier Russian article is *Вычисление геодезических на трёхосном эллипсоиде. Прямая
 и обратная задачи*. Its data, checks and figure scripts are in
 [article](article/README.md).
 
-The rest of this directory belongs to an earlier 32-page manuscript,
+The following instructions concern an earlier 32-page manuscript,
 *Вычисление геодезических на трёхосном эллипсоиде с помощью тета-функций
 Римана*, on the direct problem and, in Appendix A, on Kerr orbits. The table,
 figure, section and equation numbers below refer to it. The manuscripts and

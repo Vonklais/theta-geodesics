@@ -1,0 +1,3 @@
+# Only needed for the extended reference checks and optional data generation.
+gmpy2==2.3.2
+mpmath==1.4.1

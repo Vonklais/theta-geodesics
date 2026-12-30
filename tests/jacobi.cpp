@@ -1,4 +1,5 @@
 #include <theta_geodesics/jacobi.hpp>
+#include <theta_geodesics/jacobi_ode.hpp>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -63,6 +64,35 @@ void middle_value() {
     round_trip(E, x, y, 64 * eps);
 }
 
+void reduced_length() {
+    const Ellipsoid E(1, 2, 3);
+    const double u = std::sqrt(0.5);
+    const Vec x{1./3, 4./3, 2}, v{u, -u, 0};
+    for (double s : {1., 0., -3., 10.}) {
+        const auto ref = integrate_jacobi(E, x, v, s);
+        for (int force : {0, 1, 2}) {
+            const auto a = Line(E, x, v, force).position(s, true);
+            const auto b = Line(E, x, v, force, true).position(s, true);
+            require(a.ok && b.ok && a.m == b.m, "one-off request for m failed");
+            require(distance(a.X, ref.X) < 2e-13 && distance(a.V, ref.V) < 2e-13
+                    && std::abs(a.m - ref.m) < 2e-12, "Taylor check failed");
+        }
+    }
+
+    // Section 6.2, extra-3. The regular reduced-length formula is singular
+    // here, even though its position and arc-length residual are accurate.
+    const auto exact = integrate_jacobi({1, 5, 7}, {u, 0, 7*u},
+        {0.10816501943328263, 0.644217687237691, -0.7571551360329785}, 35);
+    require(std::abs(exact.m - 0.48433585470219604) < 5e-13, "umbilic Jacobi field");
+    const auto p = integrate_jacobi({2, 2, 2}, {2, 0, 0}, {0, 1, 0}, -7);
+    require(std::abs(p.m - 2*std::sin(-3.5)) < 8*eps &&
+            std::abs(p.dm - std::cos(-3.5)) < 8*eps, "Jacobi field on a sphere");
+    bool stopped = false;
+    try { integrate_jacobi(E, x, v, 10, 1); }
+    catch (const std::runtime_error&) { stopped = true; }
+    require(stopped, "Taylor step limit ignored");
+}
+
 void special_points() {
     const double q = std::sqrt(1. / 3);
     round_trip({1, 2, 3}, {q, 2 * q, 3 * q}, {-q, 2 * q, -3 * q}, 64 * eps);
@@ -81,6 +111,7 @@ int main() {
         open_arc();
         umbilic_start();
         middle_value();
+        reduced_length();
         special_points();
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
